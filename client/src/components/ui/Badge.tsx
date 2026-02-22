@@ -1,0 +1,36 @@
+import { cn } from '../../utils/cn';
+
+interface BadgeProps {
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info';
+  size?: 'sm' | 'md';
+  children: React.ReactNode;
+  className?: string;
+}
+
+const variantStyles = {
+  default: 'bg-gray-100 text-gray-700',
+  success: 'bg-emerald-50 text-emerald-700',
+  warning: 'bg-amber-50 text-amber-700',
+  danger: 'bg-rose-50 text-rose-700',
+  info: 'bg-indigo-50 text-indigo-700',
+};
+
+const sizeStyles = {
+  sm: 'px-2 py-0.5 text-[10px]',
+  md: 'px-2.5 py-0.5 text-xs',
+};
+
+export function Badge({ variant = 'default', size = 'md', children, className }: BadgeProps) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center rounded-full font-medium',
+        variantStyles[variant],
+        sizeStyles[size],
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
+}

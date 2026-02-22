@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   Animation Keyframes
+   ========================================= */
+
+/* Fade in with subtle upward movement */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from right for slide-over panels */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Scale in for modals */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Backdrop fade in */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shimmer effect for skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Staggered list item fade in */
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   Animation Utility Classes
+   ========================================= */
+
+.animate-fade-in {
+  animation: fadeIn 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.animate-backdrop-fade-in {
+  animation: backdropFadeIn 200ms ease-out both;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.04) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* =========================================
+   Staggered List Children
+   ========================================= */
+
+.staggered-list > * {
+  animation: staggerFadeIn 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.staggered-list > *:nth-child(1)  { animation-delay: 0ms; }
+.staggered-list > *:nth-child(2)  { animation-delay: 30ms; }
+.staggered-list > *:nth-child(3)  { animation-delay: 60ms; }
+.staggered-list > *:nth-child(4)  { animation-delay: 90ms; }
+.staggered-list > *:nth-child(5)  { animation-delay: 120ms; }
+.staggered-list > *:nth-child(6)  { animation-delay: 150ms; }
+.staggered-list > *:nth-child(7)  { animation-delay: 180ms; }
+.staggered-list > *:nth-child(8)  { animation-delay: 210ms; }
+.staggered-list > *:nth-child(9)  { animation-delay: 240ms; }
+.staggered-list > *:nth-child(10) { animation-delay: 270ms; }
+.staggered-list > *:nth-child(n+11) { animation-delay: 300ms; }
