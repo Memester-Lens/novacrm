@@ -14,7 +14,7 @@ the input image — same colours, same wobbly proportions, same quirks).
 - Next.js 14 (App Router) · TypeScript · React 18
 - Tailwind CSS · Zustand · IndexedDB (`idb`) for the local story shelf
 - OpenAI (server-side only): `gpt-4o-mini-transcribe` (fallback `whisper-1`),
-  `gpt-4o` with Structured Outputs, `gpt-image-1` via `/v1/images/edits`,
+  `gpt-4o` with Structured Outputs, `gpt-image-2` via `/v1/images/edits`,
   `omni-moderation-latest`
 
 ## Setup
@@ -25,10 +25,26 @@ cp .env.example .env.local   # then paste your real OpenAI API key
 npm run dev
 ```
 
-`OPENAI_API_KEY` is the only environment variable. All OpenAI calls go through
-server API routes — the key never reaches the client. Audio and images are
-processed in memory and never persisted server-side; stories are saved only on
-the device, in IndexedDB.
+`OPENAI_API_KEY` is the only required environment variable. All OpenAI calls go
+through server API routes — the key never reaches the client.
+
+Three optional variables tune illustration without a code change, so you can
+compare models on real drawings straight from your hosting dashboard:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `IMAGE_MODEL` | `gpt-image-2` | `gpt-image-1` / `gpt-image-1.5` also work |
+| `IMAGE_SIZE` | `1024x1536` | Portrait, matches phone screens |
+| `IMAGE_QUALITY` | `medium` | Cost/latency vs. detail |
+
+`input_fidelity: "high"` is sent automatically for `gpt-image-1.x`, which is what
+keeps the child's character recognizable on those models. `gpt-image-2` processes
+every reference image at high fidelity already and rejects the parameter, so it is
+omitted there. If a size or quality value is rejected, the route's retry falls back
+to a documented portrait preset with no quality enum, so a page still renders.
+
+Audio and images are processed in memory and never persisted server-side;
+stories are saved only on the device, in IndexedDB.
 
 Open http://localhost:3000 on a phone-sized viewport (the app is portrait
 mobile-first; on desktop it renders as a centered 430 px column).
@@ -64,9 +80,20 @@ exercising `/api/story` and the failure paths by hand.
 
 ## Cost & latency (rough, verify current OpenAI pricing)
 
-Per story (~1 cover + 6 pages, `gpt-image-1` medium quality at 1024×1536):
-roughly **€0.45–0.60** of OpenAI usage, dominated by images — transcription,
-analysis and story text are cents. Expect the cover in ~30–45 s and the full
-story in ~1.5–3 minutes. These numbers are expectations, not guarantees —
-verify against current OpenAI pricing; they are deliberately not shown
-anywhere in the app.
+Per story (~1 cover + 6 pages) OpenAI usage is dominated by images —
+transcription, analysis and story text are cents.
+
+The original estimate of roughly **€0.45–0.60** per story was based on
+`gpt-image-1` at medium quality. The default is now `gpt-image-2`, which always
+processes reference images at high fidelity and therefore bills more input tokens
+per edit call; it also reasons about composition before rendering, so expect
+higher latency than the ~30–45 s cover / ~1.5–3 min full story that gpt-image-1
+gave. Re-measure both cost and latency on your own account before relying on
+either figure — verify against current OpenAI pricing. These numbers are
+deliberately not shown anywhere in the app.
+
+Latency matters for deployment: image generation must finish inside your
+platform's function timeout. Vercel's Hobby plan caps functions at 60 s, below
+the `maxDuration = 120` these routes declare, so slow illustrations can 504
+there. A failed page degrades to the text-only fallback rather than breaking the
+story, but a plan allowing the full 120 s is recommended.
