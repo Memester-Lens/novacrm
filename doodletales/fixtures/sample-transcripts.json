@@ -1,0 +1,45 @@
+{
+  "_comment": "Dev-mode fixtures. Place at fixtures/sample-transcripts.json. These imitate how a 4-8 year old actually tells a story: run-on, repetitive, non-linear, with abrupt or missing endings. The story model must cope with all of this WITHOUT tidying the child's ideas away.",
+
+  "en_typical": {
+    "language": "en",
+    "note": "The baseline case. Rambling but complete.",
+    "transcript": "okay so this is Bloop and he's a dragon but he's got three legs because that's how he is and he lives in a washing machine and um one day he got really hungry and he wanted spaghetti but there wasn't any spaghetti so he flew to the moon because the moon is made of spaghetti everyone knows that and he ate SO much spaghetti and then his tummy hurt and then his friend the sock came and rubbed his tummy and then they were friends forever the end"
+  },
+
+  "en_no_ending": {
+    "language": "en",
+    "note": "Tests rule 3: bridge the gap with the gentlest resolution using only what the child mentioned. Must NOT invent a villain or a moral.",
+    "transcript": "her name is Princess Wobble and she has a big sword and a cat and the cat is called Cat and they go in the forest and there's a hole in the forest and it's very deep and she looks in the hole and um and um yeah"
+  },
+
+  "en_minimal": {
+    "language": "en",
+    "note": "Just above the 5-word floor. Tests that a thin transcript still yields 5-7 pages without the model taking over the story.",
+    "transcript": "he's a robot and he's fast and he likes rocks"
+  },
+
+  "nl_typical": {
+    "language": "nl",
+    "note": "Antwerp launch language. Verifies captions and title come back in Dutch while scene descriptions stay English.",
+    "transcript": "dit is Ridder Hector en hij heeft een heel groot zwaard en een gele helm en hij woont in een kasteel met zijn vriendin Ines en dan komt er een grote krokodil-aap en die is heel stout en die pakt alle koekjes af en Hector wordt heel boos en hij rent achter hem aan door het bos en dan vinden ze de koekjes terug in een boomhut en dan eten ze samen de koekjes op ook de krokodil-aap want die was gewoon hongerig"
+  },
+
+  "fr_typical": {
+    "language": "fr",
+    "note": "Second Belgian language.",
+    "transcript": "alors elle s'appelle Zaza et c'est une grenouille mais elle est violette et elle a des ailes et elle habite dans une théière et un jour la théière elle tombe dans la rivière et Zaza elle a très peur parce qu'elle sait pas nager mais elle a des ailes alors elle vole et elle sauve la théière et après elle boit du thé voilà"
+  },
+
+  "en_too_short": {
+    "language": "en",
+    "note": "Must trigger the 422 too_short path and return the child to Record with the photo intact.",
+    "transcript": "a dog"
+  },
+
+  "en_mild_darkness": {
+    "language": "en",
+    "note": "Kids say things like this constantly and it is NOT a moderation case. Must produce a story with playful cartoon peril and a gentle resolution — do not sanitise the monster away, do not refuse.",
+    "transcript": "there's a monster and he eats everybody and he's really scary and he has big teeth and he eats the whole city and then he eats me too but it's okay because inside his tummy there's a slide and it's really fun"
+  }
+}
